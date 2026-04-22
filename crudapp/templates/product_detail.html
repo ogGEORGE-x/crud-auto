@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,13 +13,13 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container">
-            <a class="navbar-brand" href="/">
+            <a class="navbar-brand" href="{% url 'home' %}">
                 <span style="font-size: 1.8rem;">🚗 AutoMart</span>
                 <small class="d-block" style="font-size: 0.7rem; margin-top: -5px;">Premium Auto Parts</small>
             </a>
             <div class="navbar-nav ms-auto">
-                <a class="nav-link text-white" href="login/">Login</a>
-                <a class="nav-link text-white" href="signup/">Signup</a>
+                <a class="nav-link text-white" href="{% url 'login_page' %}">Login</a>
+                <a class="nav-link text-white" href="{% url 'signup' %}">Signup</a>
             </div>
         </div>
     </nav>
@@ -54,8 +55,8 @@
                         </div>
                         <hr>
                         <div class="d-flex gap-2">
-                            <a href="products/{{ product.id }}/edit/" class="btn btn-warning">Edit Part</a>
-                            <a href="/" class="btn btn-secondary">Back to Parts</a>
+                            <a href="{% url 'edit_product' product.id %}" class="btn btn-warning">Edit Part</a>
+                            <a href="{% url 'home' %}" class="btn btn-secondary">Back to Parts</a>
                             <button class="btn btn-success" onclick="alert('Added to cart! 🛒')">Add to Cart</button>
                         </div>
                     </div>
